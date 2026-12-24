@@ -1,2 +1,133 @@
 @import "tailwindcss";
 
+/* Colors and fonts become Tailwind classes: bg-surface, text-muted, font-mono */
+@theme inline {
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-hero-sky: #103d66;
+  --color-surface: #faf8f8;
+  --color-surface-container: #e5e3e3;
+  --color-surface-container-low: #f2f0f0;
+  --color-muted: #5e5e5e;
+  --color-outline: #d4d2d2;
+  --color-outline-dark: #303030;
+  --color-muted-dark: #ababab;
+  --color-error: #ba1a1a;
+  --color-success: #1b5e20;
+
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-spline), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .display-xl {
+    font-size: 32px;
+    line-height: 32px;
+    letter-spacing: -0.75px;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .display-xl {
+      font-size: 72px;
+      line-height: 68px;
+      letter-spacing: -1.5px;
+    }
+  }
+
+  /* Hero: 100svh capped at 900px, min 560px. Overrides the 800px cap. */
+  .hero {
+    height: 100svh;
+    min-height: 560px;
+    max-height: 900px;
+  }
+
+  /*
+   * Photo framing: cover, anchored at centre 35% so the whole head and chin
+   * show on short, wide screens. The sharp photo and its frosted copy use the
+   * same sizing and position, so both layers stay aligned.
+   */
+  .hero-photo,
+  .hero-frost-photo {
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  /* Frosted copy: 14px blur, scaled 1.05 so the edges do not fade. */
+  .hero-frost-photo {
+    filter: blur(14px);
+    transform: scale(1.05);
+  }
+
+  .hero-frost {
+    /* Clear window that follows the pointer; defaults keep it closed (r = 0). */
+    --x: 0px;
+    --y: 0px;
+    --r: 0px;
+    --window-radius: 300px;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(
+      circle var(--r) at var(--x) var(--y),
+      transparent 60%,
+      #000 100%
+    );
+    mask-image: radial-gradient(
+      circle var(--r) at var(--x) var(--y),
+      transparent 60%,
+      #000 100%
+    );
+  }
+
+  @media (max-width: 767px) {
+    .hero-frost {
+      --window-radius: 160px;
+    }
+  }
+
+  /* Very light 6% white tint over the frosted copy */
+  .hero-frost::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(255 255 255 / 0.06);
+    pointer-events: none;
+  }
+
+  /* Bottom scrim: lower 35% of the hero, black 65% to transparent */
+  .hero-scrim {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 35%;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
