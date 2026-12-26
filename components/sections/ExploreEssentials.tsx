@@ -39,7 +39,7 @@ export default function ExploreEssentials() {
   return (
     <section
       aria-labelledby="explore-essentials-heading"
-      className="mx-auto max-w-[1440px] bg-surface px-6 py-16 md:px-9 md:py-24"
+      className="mx-auto max-w-[1440px] bg-surface px-6 py-16 md:px-9 md:py-28"
     >
       <header className="flex items-center justify-between gap-6">
         <h2
@@ -52,14 +52,14 @@ export default function ExploreEssentials() {
         <Link
           href="/shop"
           prefetch={false}
-          className="flex h-[104px] w-[104px] shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-[12px] leading-none font-medium tracking-[0.6px] text-on-primary uppercase transition-colors hover:bg-outline-dark focus-visible:outline-primary"
+          className="flex h-[104px] w-[104px] shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-[12px] leading-none font-medium tracking-[0.6px] text-on-primary uppercase transition-colors hover:bg-outline-dark focus-visible:outline-primary md:h-[126px] md:w-[126px]"
         >
           View more
           <span aria-hidden="true">&rarr;</span>
         </Link>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-12 lg:items-start">
+      <div className="mt-10 grid grid-cols-1 gap-x-9 gap-y-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-5">
           <ProductCard
             product={toner}
@@ -80,11 +80,11 @@ export default function ExploreEssentials() {
         </div>
       </div>
 
-      <p className="mx-auto my-8 max-w-[240px] text-[12px] leading-5 text-primary md:my-10">
+      <p className="mx-auto mt-14 mb-2 max-w-[200px] text-center text-[12px] leading-[18px] text-muted">
         Discover the beauty essentials everyone&apos;s loving right now.
       </p>
 
-      <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+      <div className="grid grid-cols-1 gap-x-9 gap-y-12 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-4">
           <ProductCard
             product={handCream}

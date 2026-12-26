@@ -9,11 +9,11 @@ import soapOne from "@/public/product assets/soap 1.png";
 import soapTwo from "@/public/product assets/soap 2.png";
 
 const categoryLinkClass =
-  "text-[12px] leading-5 font-medium tracking-[0.6px] text-muted uppercase hover:text-primary hover:underline hover:underline-offset-4 hover:decoration-1";
+  "text-[12px] leading-5 font-medium tracking-[0.6px] whitespace-nowrap text-muted uppercase hover:text-primary hover:underline hover:underline-offset-4 hover:decoration-1";
 
 function CategoryList({ links }: { links: NavLink[] }) {
   return (
-    <ul className="space-y-3 text-right">
+    <ul className="space-y-3 text-center">
       {links.map((link) => (
         <li key={link.label}>
           <Link href={link.href} className={categoryLinkClass} prefetch={false}>
@@ -31,7 +31,7 @@ export default function EverydayCare() {
       aria-labelledby="everyday-care-heading"
       className="bg-surface px-6 py-14 md:px-12 md:py-20"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,1fr)_130px_320px] lg:gap-x-6 lg:gap-y-0 xl:grid-cols-[minmax(0,1fr)_140px_420px] xl:gap-x-12">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto_320px] lg:gap-x-6 lg:gap-y-0 xl:grid-cols-[minmax(0,1fr)_auto_420px] xl:gap-x-12">
         <div className="flex flex-col">
           <h2
             id="everyday-care-heading"
@@ -57,16 +57,16 @@ export default function EverydayCare() {
 
         <nav
           aria-label="Shop categories"
-          className="flex flex-col items-center lg:w-full lg:items-end lg:pt-5"
+          className="flex flex-col items-center lg:w-full lg:pt-5"
         >
           <CategoryList links={SHOP_CATEGORIES_TOP} />
 
           <Link
-            href="/shop"
+            href="/shop/glow-serum"
             prefetch={false}
-            className="mt-8 flex h-[104px] w-[104px] items-center justify-center gap-2 self-center rounded-full bg-primary text-[12px] leading-none font-medium tracking-[0.6px] text-on-primary uppercase transition-colors hover:bg-outline-dark focus-visible:outline-primary"
+            className="mt-8 flex h-[104px] w-[104px] flex-col items-center justify-center gap-1 self-center rounded-full bg-primary text-center text-[12px] leading-none font-medium tracking-[0.6px] text-on-primary uppercase transition-colors hover:bg-outline-dark focus-visible:outline-primary"
           >
-            Body
+            Glow Serum
             <span aria-hidden="true">&rarr;</span>
           </Link>
 

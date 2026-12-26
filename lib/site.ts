@@ -21,15 +21,14 @@ export const NAV_LINKS_RIGHT: NavLink[] = [
 ];
 
 export const SHOP_CATEGORIES_TOP: NavLink[] = [
-  { label: "Brand", href: "/shop" },
-  { label: "Make-up", href: "/shop" },
-  { label: "Face", href: "/shop" },
-  { label: "Hair", href: "/shop" },
+  { label: "Bright Balance Toner", href: "/shop/bright-balance-toner" },
+  { label: "Foam Cleanser", href: "/shop/foam-cleanser" },
+  { label: "Body Cleanser", href: "/shop/body-cleanser" },
 ];
 
 export const SHOP_CATEGORIES_BOTTOM: NavLink[] = [
-  { label: "Fragrances", href: "/shop" },
-  { label: "Thumbnails", href: "/shop" },
-  { label: "Gifts", href: "/shop" },
-  { label: "Discounts", href: "/shop" },
+  { label: "Barrier Hand Cream", href: "/shop/barrier-hand-cream" },
+  { label: "Sun Veil", href: "/shop/sun-veil" },
+  { label: "Amber Renewal Essence", href: "/shop" },
+  { label: "Daily Calm Body Lotion", href: "/shop" },
 ];

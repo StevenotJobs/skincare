@@ -5,6 +5,10 @@ import soapFive from "@/public/product assets/soap 5.png";
 import soapSix from "@/public/product assets/soap 6.png";
 import soapSeven from "@/public/product assets/soap 7.png";
 import soapEight from "@/public/product assets/soap 8.png";
+import soapTwentyTwo from "@/public/product assets/soap 22.png";
+import soapTwentyThree from "@/public/product assets/soap 23.png";
+import soapTwentyFour from "@/public/product assets/soap 24.png";
+import soapTwentyFive from "@/public/product assets/soap 25.png";
 
 export type Product = {
   slug: string;
@@ -32,7 +36,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "body-cleanser",
     name: "Body Cleanser",
-    price: 20,
+    price: 23,
     image: soapFive,
     alt: "Hand holding a brown amber spray bottle with water splashing",
   },
@@ -56,6 +60,34 @@ export const PRODUCTS: Product[] = [
     price: 27,
     image: soapEight,
     alt: "Hand holding a beige tube with a black cap",
+  },
+  {
+    slug: "hydra-dew-drops",
+    name: "Hydra Dew Drops",
+    price: 28,
+    image: soapTwentyTwo,
+    alt: "Hand holding a clear dropper bottle",
+  },
+  {
+    slug: "caire-barrier-cream",
+    name: "Calm Barrier Cream",
+    price: 32,
+    image: soapTwentyThree,
+    alt: "A closed ceramic jar resting on a tile",
+  },
+  {
+    slug: "botanical-recovery-oil",
+    name: "Botanical Recovery Oil",
+    price: 36,
+    image: soapTwentyFour,
+    alt: "Hand holding an amber glass dropper bottle",
+  },
+  {
+    slug: "aloe-vera-gel",
+    name: "Aloe Vera Gel",
+    price: 25,
+    image: soapTwentyFive,
+    alt: "A gel swatch on a gray surface",
   },
 ];
 
